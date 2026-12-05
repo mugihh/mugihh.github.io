@@ -1,0 +1,178 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[top=1.55cm,bottom=1.55cm,left=1.7cm,right=1.7cm,footskip=0.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{charter}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{paracol}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.2cm}
+\raggedright
+
+\titleformat{\section}{\needspace{3\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{0pt}{0.28cm}{0.14cm}
+
+\newenvironment{entry}[1]{%
+  \def\entrydate{#1}%
+  \setcolumnwidth{\fill,3.65cm}%
+  \begin{paracol}{2}%
+}{%
+  \switchcolumn\raggedleft\entrydate%
+  \end{paracol}%
+}
+
+\newenvironment{bullets}{%
+  \begin{itemize}[leftmargin=12pt,topsep=3pt,itemsep=2pt,parsep=0pt,partopsep=0pt]%
+}{%
+  \end{itemize}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{20pt}{22pt}\selectfont\textbf{Chen-Yu Hu}}\\[4pt]
+  {\fontsize{10pt}{11pt}\selectfont
+  Tokyo, Japan \enspace $|$ \enspace
+  \href{mailto:hu.c.873d@m.isct.ac.jp}{hu.c.873d@m.isct.ac.jp} \enspace $|$ \enspace
+  \href{https://linkedin.com/in/chyuhu}{linkedin.com/in/chyuhu} \enspace $|$ \enspace
+  \href{https://mugihh.github.io/}{mugihh.github.io} \enspace $|$ \enspace
+  \href{https://github.com/mugihh}{github.com/mugihh}}
+\end{center}
+
+\vspace{-0.2cm}
+
+\section{Research Profile}
+M.S. Computer Science researcher studying multilingual and multimodal language understanding, spoken dialogue systems, and visual grounding. Research experience includes task and benchmark formulation, annotation design, multimodal and LLM-based evaluation pipelines, and error analysis across speech, text, and vision. First author of a paper accepted to the EACL 2027 main conference and a manuscript under review in spoken dialogue state tracking.
+
+\section{Research Interests}
+Multimodal language understanding; spoken dialogue systems; dialogue state tracking; ASR--LLM integration; visual grounding and reference resolution; evaluation and benchmark design; human--robot interaction.
+
+\section{Education}
+\begin{entry}{Apr 2025--Mar 2027 (expected)}
+  \textbf{Institute of Science Tokyo}, Tokyo, Japan\\
+  M.S. in Computer Science, Yoshino Lab
+\end{entry}
+\begin{bullets}
+  \item Research topic: grounding spoken expressions to handwritten mathematical content.
+  \item Grade: 91.2/100.
+\end{bullets}
+
+\begin{entry}{Oct 2022--Aug 2023}
+  \textbf{Tokyo Institute of Technology}, Tokyo, Japan\\
+  Exchange Student in Computer Science; grade: 92/100
+\end{entry}
+
+\begin{entry}{Sep 2019--Aug 2023}
+  \textbf{National Tsing Hua University}, Hsinchu, Taiwan\\
+  B.S. in Computer Science and Engineering; GPA: 4.01/4.30
+\end{entry}
+
+\section{Research Experience}
+\begin{entry}{Nov 2026--Present}
+  \textbf{Research Assistant}, RIKEN, Japan
+\end{entry}
+
+\begin{entry}{Aug 2025--Apr 2026}
+  \textbf{Research Assistant}, Yoshino Lab\\
+  Institute of Science Tokyo, Tokyo, Japan
+\end{entry}
+\begin{bullets}
+  \item Conducted first-author research on grounding referring expressions in English and Japanese instructional mathematics videos to handwritten equations, subexpression spans, terms, figures, and figure parts.
+  \item Developed a controlled mention-to-box ranking task and contributed to annotation design, data curation, benchmark construction, and automated consistency validation.
+  \item Established exact-ID and ranking evaluation protocols and analyzed ambiguity arising from discourse context, overlapping visual candidates, and target granularity.
+  \item Evaluated non-learned, frozen dual-encoder, and vision-language model baselines, including the effect of human-reviewed candidate-level LaTeX metadata.
+\end{bullets}
+
+\begin{entry}{Sep 2025--Dec 2025}
+  \textbf{Student Research Intern}, NexaScience Inc., Tokyo, Japan
+\end{entry}
+\begin{bullets}
+  \item Built a reproducible spoken dialogue understanding pipeline integrating ASR, LLM-based dialogue state tracking, and automatic evaluation.
+  \item Designed experiments comparing ontology-guided ASR post-editing with direct expansion of database-backed slot candidates in a modular ASR--DST architecture.
+  \item Analyzed joint goal accuracy, slot error rate, canonical-name recovery, and extra slot predictions under noisy ASR input.
+  \item Led the resulting first-author ICASSP 2027 submission, contributing experiment design, pipeline implementation, error analysis, and manuscript preparation.
+\end{bullets}
+
+\section{Accepted Publication}
+\begin{bullets}
+  \item \textbf{Chen-Yu Hu}, Takuto Asakura, and Koichiro Yoshino. ``Grounding referring expressions to handwritten mathematics.'' EACL 2027, Main Conference; accepted.
+\end{bullets}
+
+\section{Manuscript Under Review}
+\begin{bullets}
+  \item \textbf{Chen-Yu Hu}, Yuzheng Xu, Tadashi Kozuno, Yoshitaka Ushiku, and Koichiro Yoshino. ``Comparing Post-Editing and Slot Candidate Expansion for Spoken Dialogue State Tracking.'' Submitted to IEEE ICASSP 2027; under review.
+\end{bullets}
+
+\newpage
+
+\section{Selected Research Presentations}
+\begin{bullets}
+  \item \textbf{Chen-Yu Hu}, Takuto Asakura, and Koichiro Yoshino. ``Linking Pronouns in Dialogue with Whiteboard Symbols: Towards Confusion Detection in Math Collaboration.'' 9th International Workshop on Symbolic-Neural Learning, Oct 2025.
+  \item \textbf{Chen-Yu Hu}, Takuto Asakura, and Koichiro Yoshino. Same title. 16th Dialogue System Symposium, Nov 2025.
+  \item \textbf{Chen-Yu Hu}, Takuto Asakura, and Koichiro Yoshino. ``Towards Dialogue Structure Analysis of Math Collaboration Using Whiteboards.'' 32nd Annual Meeting of the Association for Natural Language Processing, Mar 2026.
+\end{bullets}
+
+\section{Academic Project}
+\begin{entry}{Feb 2022--Sep 2022}
+  \textbf{Facial Features Transferring}, Senior Project\\
+  National Tsing Hua University, Taiwan
+\end{entry}
+\begin{bullets}
+  \item Built a facial-feature transfer and image-synthesis pipeline using StyleGAN2 and pixel2Style2pixel.
+  \item Designed the system architecture and implemented geometric warping and color correction using Python and OpenCV.
+  \item Integrated MediaPipe 3D face-mesh extraction to improve alignment and visual realism.
+  \item Selected as a finalist in the NTHU Senior Project Competition.
+\end{bullets}
+
+\section{Industry Experience}
+\begin{entry}{Jan 2024--Apr 2024}
+  \textbf{Software Engineer Intern}, Dykoo Inc., Taichung, Taiwan
+\end{entry}
+\begin{bullets}
+  \item Built features for an eCommerce order-management application using SvelteKit and TypeScript.
+  \item Designed order-splitting algorithms and data-processing workflows using Python and Pandas for warehouse picking and inventory tracking.
+  \item Automated a half-day manual order-organization workflow into a brief run-and-review process for a company user.
+  \item Implemented Excel parsing and tabular data processing for order-management workflows.
+\end{bullets}
+
+\section{Awards and Scholarships}
+\begin{entry}{Apr 2026--Apr 2027}
+  \textbf{Scholarship Recipient}, Watanuki International Scholarship Foundation
+\end{entry}
+\begin{entry}{Dec 2022}
+  \textbf{Finalist}, NTHU Senior Project Competition
+\end{entry}
+\begin{entry}{Spring 2022}
+  \textbf{Academic Excellence Award} (Top 5\%), NTHU
+\end{entry}
+\begin{entry}{Oct 2022--Aug 2023}
+  \textbf{JASSO Scholarship}, Japan
+\end{entry}
+\begin{entry}{Oct 2022--Aug 2023}
+  \textbf{Exchange Student Scholarship} for academic performance
+\end{entry}
+
+\section{Skills and Languages}
+\textbf{Research:} Multimodal learning, visual grounding, NLP, ASR, dialogue state tracking, LLM evaluation, experimental analysis, annotation and benchmark design.\\[2pt]
+\textbf{Programming:} Python, C/C++ fundamentals, TypeScript, SQL.\\[2pt]
+\textbf{Frameworks and Tools:} PyTorch, TensorFlow, OpenCV, MediaPipe, Firebase/Firestore, Git, LaTeX.\\[2pt]
+\textbf{Languages:} Mandarin and Taiwanese (native), English (IELTS 7.5; TOEIC 910), Japanese (JLPT N1).
+
+\section{Selected Coursework}
+Data Structures, Algorithms, Linear Algebra, Operating Systems, Machine Learning, Computer Vision, Natural Language Processing, and Image Processing.
+
+\end{document}
